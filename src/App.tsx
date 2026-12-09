@@ -1,20 +1,64 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole app here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { searchCity, type City } from './api/weatherApi/searchCity';
+import { getWeather, type WeatherData } from './api/weatherApi/getWeather';
+
 export function App() {
+  const [cityName, setCityName] = useState('');
+  const [cities, setCities] = useState<City[]>([]);
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [error, setError] = useState('');
+
+  const handleSearch = async () => {
+    setCities([]);
+    setSelectedCity(null);
+    setWeather(null);
+    setError('');
+
+    try {
+      const result = await searchCity(cityName);
+      setCities(result);
+    } catch {
+      setError('Failed to search for city');
+    }
+  };
+
+  const handleSelectCity = async (city: City) => {
+    setSelectedCity(city);
+    setWeather(null);
+    setError('');
+
+    try {
+      const result = await getWeather(city.latitude, city.longitude, 'metric');
+      setWeather(result);
+    } catch {
+      setError('Failed to get weather');
+    }
+  };
+
   return (
     <main>
-      <h1>Start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+      <input value={cityName} onChange={(event) => setCityName(event.target.value)} />
+      <button onClick={handleSearch}>Search</button>
+
+      {error && <p>{error}</p>}
+
+      {cities.map((city) => (
+        <button key={city.id} onClick={() => handleSelectCity(city)}>
+          {city.name}, {city.country}
+        </button>
+      ))}
+      {selectedCity && (
+        <h2>
+          {selectedCity.name}, {selectedCity.country}
+        </h2>
+      )}
+      {weather && (
+        <p>
+          Temperature: {weather.temperature} {weather.unit}
+        </p>
+      )}
     </main>
   );
 }
