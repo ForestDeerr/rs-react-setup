@@ -9,12 +9,14 @@ export function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [error, setError] = useState('');
   const [units, setUnits] = useState<Units>('metric');
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSearch = async () => {
     setCities([]);
     setSelectedCity(null);
     setWeather(null);
     setError('');
+    setIsLoading(false);
 
     try {
       const result = await searchCity(cityName);
@@ -29,32 +31,39 @@ export function App() {
       return;
     }
 
+    let ignore = false;
+
     const fetchWeather = async () => {
+      setIsLoading(true);
       setWeather(null);
       setError('');
 
       try {
         const result = await getWeather(selectedCity.latitude, selectedCity.longitude, units);
-        setWeather(result);
+
+        if (!ignore) {
+          setWeather(result);
+        }
       } catch {
-        setError('Failed to get weather');
+        if (!ignore) {
+          setError('Failed to get weather');
+        }
+      } finally {
+        if (!ignore) {
+          setIsLoading(false);
+        }
       }
     };
 
     fetchWeather();
+
+    return () => {
+      ignore = true;
+    };
   }, [selectedCity, units]);
 
-  const handleSelectCity = async (city: City) => {
+  const handleSelectCity = (city: City) => {
     setSelectedCity(city);
-    setWeather(null);
-    setError('');
-
-    try {
-      const result = await getWeather(city.latitude, city.longitude, units);
-      setWeather(result);
-    } catch {
-      setError('Failed to get weather');
-    }
   };
 
   return (
@@ -62,6 +71,7 @@ export function App() {
       <h1>Weather Dashboard</h1>
       <input value={cityName} onChange={(event) => setCityName(event.target.value)} />
       <button onClick={handleSearch}>Search</button>
+
       <div>
         <button onClick={() => setUnits('metric')}>°C</button>
         <button onClick={() => setUnits('imperial')}>°F</button>
@@ -74,11 +84,13 @@ export function App() {
           {city.name}, {city.country}
         </button>
       ))}
+      {isLoading && <p>Loading weather...</p>}
       {selectedCity && (
         <h2>
           {selectedCity.name}, {selectedCity.country}
         </h2>
       )}
+
       {weather && (
         <p>
           Temperature: {weather.temperature} {weather.unit}
