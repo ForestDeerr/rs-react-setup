@@ -35,3 +35,13 @@ Reason: The application is a Vite SPA. Declarative routing provides the required
 
 - **Approach:** Use a single `charactersApi.ts` module for character-related API requests.
 - **Reason:** The API layer is currently small, so keeping related requests together avoids unnecessary file fragmentation. It can be split later if complexity grows.
+
+### 2026-12-16 — Query parameters architecture
+
+- **Did:** Planned separation of catalog query parameters management.
+- **Options considered:**
+  - A — Manage query parameters directly in `CharactersPage`.
+  - B — Create a separate component for search and pagination controls.
+- **Decision & justification:** Chose option B to separate functionality and responsibilities between components.
+- **Concepts explained:** React Router `useSearchParams`, query parameters, separation of concerns.
+- **TODO:** Create `CharactersControls` component and implement query parameters management.
