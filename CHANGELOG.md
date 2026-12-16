@@ -1,1 +1,37 @@
 # Decision log
+
+Session: Routing architecture
+
+Router: React Router 7.18.7.
+
+Mode: Declarative Mode.
+
+Reason: The application is a Vite SPA. Declarative routing provides the required nested routes, dynamic parameters and URL navigation without introducing unnecessary data-router features.
+
+- Router placement: BrowserRouter is mounted in main.tsx.
+- Reason: Keeps routing infrastructure at the application entry point and leaves App responsible for application composition.
+
+### Routing paths
+
+- **Catalog route:** `/characters`.
+- **Root route:** `/` redirects to `/characters`.
+- **Reason:** Explicit URLs make page responsibilities clear and leave room for future application sections.
+
+### Master-detail routing
+
+- **Approach:** Nested route `/characters/:characterId`.
+- **Rendering:** `CharacterDetailsPage` is rendered through the `Outlet` inside `CharactersPage`.
+- **Reason:** Keeps the character list visible while displaying the selected character alongside it.
+
+### URL state management
+
+- **Approach:** Store catalog state in URL query parameters.
+- **Parameters:** `page` for pagination and `search` for search queries.
+- **Dynamic route parameter:** `characterId` for character details.
+- **Reason:** URL remains the source of truth for navigation state, supports browser history, direct links and page reloads.
+- **Behavior:** Search resets pagination to page 1. Opening and closing character details preserves the current query parameters.
+
+### API structure
+
+- **Approach:** Use a single `charactersApi.ts` module for character-related API requests.
+- **Reason:** The API layer is currently small, so keeping related requests together avoids unnecessary file fragmentation. It can be split later if complexity grows.
