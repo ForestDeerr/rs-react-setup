@@ -1,7 +1,15 @@
-import { AppRouter } from './router/AppRouter';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { App } from './App';
 
-function App() {
-  return <AppRouter />;
-}
+describe('App', () => {
+  it('renders characters page', () => {
+    render(
+      <MemoryRouter initialEntries={['/characters']}>
+        <App />
+      </MemoryRouter>,
+    );
 
-export default App;
+    expect(screen.getByRole('heading', { name: 'Characters' })).toBeInTheDocument();
+  });
+});
