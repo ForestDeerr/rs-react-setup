@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getCharacter, type Character } from '../api/charactersApi';
 
-export function useCharacter(characterId: string | undefined) {
+export function useCharacter(characterId?: string) {
   const [character, setCharacter] = useState<Character | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

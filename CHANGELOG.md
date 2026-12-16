@@ -45,3 +45,13 @@ Reason: The application is a Vite SPA. Declarative routing provides the required
 - **Decision & justification:** Chose option B to separate functionality and responsibilities between components.
 - **Concepts explained:** React Router `useSearchParams`, query parameters, separation of concerns.
 - **TODO:** Create `CharactersControls` component and implement query parameters management.
+
+### E2E tests
+
+- Chosen approach: Inline tests.
+- Rationale: The project has a small number of user journeys, so separate Page Objects would add unnecessary abstraction.
+- Test scenarios:
+  - Pagination changes the current page.
+  - Character details open and close.
+  - Search filters characters and resets pagination.
+  - Unknown routes display the 404 page.

@@ -21,6 +21,7 @@ export function CharactersControls({ totalPages }: CharactersControlsProps) {
     <>
       <input
         type="search"
+        aria-label="Search characters"
         value={search}
         onChange={(event) => handleSearchChange(event.target.value)}
         placeholder="Search characters..."
