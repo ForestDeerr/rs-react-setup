@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Outlet, useSearchParams } from 'react-router-dom';
 import { CharactersControls } from '../components/CharactersControls';
 import { getCharacters, type Character } from '../api/charactersApi';
+import { CharactersList } from '../components/CharactersList';
 
 export function CharactersPage() {
   const [searchParams] = useSearchParams();
@@ -41,11 +42,7 @@ export function CharactersPage() {
       {isLoading && <p>Loading...</p>}
       {error && <p>{error}</p>}
 
-      <ul>
-        {characters.map((character) => (
-          <li key={character.id}>{character.name}</li>
-        ))}
-      </ul>
+      <CharactersList characters={characters} searchParams={`?${searchParams.toString()}`} />
 
       <Outlet />
     </main>
