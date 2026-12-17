@@ -177,6 +177,19 @@ input[type='search'] {
   background-color: #eee;
 }
 
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.author-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 @media (max-width: 700px) {
   main {
     padding: 12px;
