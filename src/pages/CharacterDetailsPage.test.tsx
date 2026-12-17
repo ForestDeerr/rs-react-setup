@@ -56,16 +56,16 @@ describe('CharacterDetailsPage loading states', () => {
     expect(screen.getByText('Failed to load character')).toBeInTheDocument();
   });
 
-  it('renders nothing when character is unavailable', () => {
+  it('displays a message when character is unavailable', () => {
     vi.mocked(useCharacter).mockReturnValue({
       character: null,
       isLoading: false,
       error: null,
     });
 
-    const { container } = renderDetails();
+    renderDetails();
 
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByText('Character not found')).toBeInTheDocument();
   });
 });
 

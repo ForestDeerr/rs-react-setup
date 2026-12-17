@@ -55,7 +55,7 @@ describe('CharactersPage', () => {
 
     renderCharactersPage();
 
-    expect(await screen.findByRole('link', { name: 'Rick Sanchez' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Rick Sanchez/u })).toBeInTheDocument();
     expect(screen.getByText('Page 1 / 3')).toBeInTheDocument();
     expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
   });

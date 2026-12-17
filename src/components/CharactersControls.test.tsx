@@ -8,7 +8,7 @@ function TestPage() {
 
   return (
     <>
-      <CharactersControls totalPages={5} />
+      <CharactersControls />
       <output>{location.search}</output>
     </>
   );
@@ -36,6 +36,8 @@ describe('CharactersControls', () => {
       target: { value: 'Morty' },
     });
 
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
+
     expect(screen.getByText('?page=1&search=Morty')).toBeInTheDocument();
   });
 
@@ -45,6 +47,8 @@ describe('CharactersControls', () => {
     fireEvent.change(screen.getByRole('searchbox', { name: /search characters/iu }), {
       target: { value: 'Rick' },
     });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Apply' }));
 
     expect(screen.getByText('?page=1&filter=human&search=Rick')).toBeInTheDocument();
   });

@@ -38,18 +38,18 @@ describe('CharactersList', () => {
     const list = screen.getByRole('list');
 
     expect(within(list).getAllByRole('listitem')).toHaveLength(2);
-    expect(screen.getByRole('link', { name: 'Rick Sanchez' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Morty Smith' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Rick Sanchez/u })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Morty Smith/u })).toBeInTheDocument();
   });
 
   it('creates links with character IDs', () => {
     renderCharactersList();
 
-    expect(screen.getByRole('link', { name: 'Rick Sanchez' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Rick Sanchez/u })).toHaveAttribute(
       'href',
       '/characters/1',
     );
-    expect(screen.getByRole('link', { name: 'Morty Smith' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Morty Smith/u })).toHaveAttribute(
       'href',
       '/characters/2',
     );
@@ -58,7 +58,7 @@ describe('CharactersList', () => {
   it('preserves search parameters in character links', () => {
     renderCharactersList('?page=2&search=Rick');
 
-    expect(screen.getByRole('link', { name: 'Rick Sanchez' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Rick Sanchez/u })).toHaveAttribute(
       'href',
       '/characters/1?page=2&search=Rick',
     );

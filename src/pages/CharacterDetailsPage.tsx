@@ -1,6 +1,5 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useCharacter } from '../hooks/useCharacter';
-import { Link, useSearchParams } from 'react-router-dom';
 
 export function CharacterDetailsPage() {
   const { characterId } = useParams();
@@ -9,7 +8,7 @@ export function CharacterDetailsPage() {
 
   if (isLoading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
-  if (!character) return null;
+  if (!character) return <p>Character not found</p>;
 
   return (
     <>

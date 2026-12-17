@@ -1,32 +1,52 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PaginationControls } from './PaginationControls';
 
-interface CharactersControlsProps {
-  totalPages: number;
+function updateSearchParams(
+  setSearchParams: ReturnType<typeof useSearchParams>[1],
+  search: string,
+) {
+  setSearchParams((prev) => {
+    const next = new URLSearchParams(prev);
+    const value = search.trim();
+
+    if (value) {
+      next.set('search', value);
+    } else {
+      next.delete('search');
+    }
+
+    next.set('page', '1');
+    return next;
+  });
 }
 
-export function CharactersControls({ totalPages }: CharactersControlsProps) {
+export function CharactersControls() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const search = searchParams.get('search') ?? '';
+  const [searchValue, setSearchValue] = useState(searchParams.get('search') ?? '');
 
-  const handleSearchChange = (value: string) => {
-    setSearchParams((prev) => {
-      prev.set('search', value);
-      prev.set('page', '1');
-      return prev;
-    });
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    updateSearchParams(setSearchParams, searchValue);
+  };
+
+  const handleClear = () => {
+    setSearchValue('');
+    updateSearchParams(setSearchParams, '');
   };
 
   return (
-    <>
+    <form className="search-controls" onSubmit={handleSearch}>
       <input
         type="search"
         aria-label="Search characters"
-        value={search}
-        onChange={(event) => handleSearchChange(event.target.value)}
+        value={searchValue}
+        onChange={(event) => setSearchValue(event.target.value)}
         placeholder="Search characters..."
       />
-      <PaginationControls totalPages={totalPages} />
-    </>
+      <button type="submit">Apply</button>
+      <button type="button" onClick={handleClear}>
+        Clear
+      </button>
+    </form>
   );
 }

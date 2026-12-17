@@ -8,16 +8,17 @@ interface CharactersListProps {
 
 export function CharactersList({ characters, searchParams }: CharactersListProps) {
   return (
-    <ul>
+    <ul className="characters-grid">
       {characters.map((character) => (
-        <li key={character.id}>
+        <li className="character-card" key={character.id}>
           <Link
             to={{
               pathname: `/characters/${character.id}`,
               search: searchParams,
             }}
           >
-            {character.name}
+            <img src={character.image} alt={character.name} />
+            <span>{character.name}</span>
           </Link>
         </li>
       ))}
