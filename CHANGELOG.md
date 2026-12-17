@@ -55,3 +55,15 @@ Reason: The application is a Vite SPA. Declarative routing provides the required
   - Character details open and close.
   - Search filters characters and resets pagination.
   - Unknown routes display the 404 page.
+
+### Deployment
+
+- Choice: GitHub Actions + GitHub Pages.
+- Reason: automate the build and deployment process after pushing changes to GitHub.
+
+### GitHub Pages routing
+
+- Choice: Use `import.meta.env.BASE_URL` as BrowserRouter basename.
+- Reason: Support the module's nested GitHub Pages URL without hardcoding the deployment path.
+- Choice: Let the existing GitHub Actions workflow provide Vite's base path.
+- Reason: Keep deployment configuration centralized in the shared workflow.
